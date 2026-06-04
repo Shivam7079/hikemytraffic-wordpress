@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100%" height="100%" fill="none">
+  <defs>
+    <!-- Main vibrant gradient -->
+    <linearGradient id="hmt-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00D9FF" />
+      <stop offset="100%" stop-color="#00F299" />
+    </linearGradient>
+    
+    <!-- Light fade gradient for the mountains/bars -->
+    <linearGradient id="hmt-bar-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00D9FF" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#00F299" stop-opacity="0.25" />
+    </linearGradient>
+
+    <!-- Glow Filter -->
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Background Grid lines (subtle SaaS look) -->
+  <line x1="10" y1="75" x2="90" y2="75" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1" />
+  <line x1="10" y1="55" x2="90" y2="55" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1" />
+  <line x1="10" y1="35" x2="90" y2="35" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1" />
+
+  <!-- Mountain Bars (Analytics Columns) -->
+  <!-- Bar 1 -->
+  <path d="M 10 75 L 10 70 L 30 50 L 38 58 L 38 75 Z" fill="url(#hmt-bar-grad)" />
+  <!-- Bar 2 -->
+  <path d="M 42 75 L 42 58 L 62 38 L 68 44 L 68 75 Z" fill="url(#hmt-bar-grad)" />
+  <!-- Bar 3 -->
+  <path d="M 72 75 L 72 44 L 90 26 L 90 75 Z" fill="url(#hmt-bar-grad)" />
+
+  <!-- Trend Glow (Underlay for extra pop) -->
+  <path d="M 10 70 L 30 50 L 40 60 L 62 38 L 70 46 L 90 26" 
+        stroke="url(#hmt-grad)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="0.4" filter="url(#glow)" />
+
+  <!-- Main Trend Line -->
+  <path d="M 10 70 L 30 50 L 40 60 L 62 38 L 70 46 L 90 26" 
+        stroke="url(#hmt-grad)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Dynamic Arrowhead -->
+  <path d="M 78 26 L 90 26 L 90 38" 
+        stroke="url(#hmt-grad)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Data Nodes (Glow Dots) -->
+  <circle cx="30" cy="50" r="3.5" fill="#030712" stroke="#00D9FF" stroke-width="2.5" />
+  <circle cx="62" cy="38" r="3.5" fill="#030712" stroke="#00F299" stroke-width="2.5" />
+</svg>

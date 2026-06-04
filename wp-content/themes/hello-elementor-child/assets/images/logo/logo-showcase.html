@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HikeMyTraffic - Brand Logo Showcase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #030712;
+      --bg-card-dark: #0b0f19;
+      --bg-light: #ffffff;
+      --bg-card-light: #f3f4f6;
+      --primary-cyan: #00D9FF;
+      --primary-mint: #00F299;
+      --text-dark: #030712;
+      --text-light: #f9fafb;
+      --border-dark: rgba(255, 255, 255, 0.08);
+      --border-light: rgba(3, 7, 18, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      padding: 40px 20px;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 60px;
+      border-bottom: 1px solid var(--border-dark);
+      padding-bottom: 40px;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--primary-cyan) 0%, var(--primary-mint) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 1.1rem;
+      font-weight: 300;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 30px;
+      margin-bottom: 60px;
+    }
+
+    .card {
+      background-color: var(--bg-card-dark);
+      border: 1px solid var(--border-dark);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .card.light-theme {
+      background-color: var(--bg-light);
+      border-color: var(--border-light);
+      color: var(--text-dark);
+    }
+
+    .card-header {
+      padding: 20px;
+      border-bottom: 1px solid var(--border-dark);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card.light-theme .card-header {
+      border-bottom-color: var(--border-light);
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      opacity: 0.8;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      padding: 4px 8px;
+      border-radius: 99px;
+      font-weight: 600;
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .card.light-theme .badge {
+      background-color: rgba(3, 7, 18, 0.05);
+      color: var(--text-dark);
+    }
+
+    .card-body {
+      padding: 40px;
+      flex-grow: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 200px;
+      background-size: 20px 20px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    }
+
+    .card.light-theme .card-body {
+      background-image: 
+        linear-gradient(to right, rgba(3, 7, 18, 0.02) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(3, 7, 18, 0.02) 1px, transparent 1px);
+    }
+
+    .logo-img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .logo-img:hover {
+      transform: scale(1.05);
+    }
+
+    .logo-img.icon-only {
+      width: 120px;
+      height: 120px;
+    }
+
+    .favicon-list {
+      display: flex;
+      align-items: flex-end;
+      gap: 30px;
+    }
+
+    .favicon-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .favicon-label {
+      font-size: 0.75rem;
+      opacity: 0.5;
+    }
+
+    /* Mockup sections */
+    .mockup-section {
+      margin-top: 60px;
+      border-top: 1px solid var(--border-dark);
+      padding-top: 60px;
+    }
+
+    .mockup-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .header-mockup {
+      background-color: var(--bg-card-dark);
+      border: 1px solid var(--border-dark);
+      border-radius: 12px;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .header-mockup.light {
+      background-color: var(--bg-light);
+      border-color: var(--border-light);
+      color: var(--text-dark);
+    }
+
+    .mock-nav {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      opacity: 0.8;
+    }
+
+    .mock-nav li {
+      cursor: pointer;
+    }
+
+    .mock-nav li.active {
+      color: var(--primary-mint);
+    }
+
+    .header-mockup.light .mock-nav li.active {
+      color: #00B4D8;
+    }
+
+    .mock-btn {
+      background: linear-gradient(135deg, var(--primary-cyan) 0%, var(--primary-mint) 100%);
+      color: var(--bg-dark);
+      border: none;
+      padding: 8px 18px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>HikeMyTraffic Logo Suite</h1>
+      <p>Brand Assets &amp; Specifications Showcase</p>
+    </header>
+
+    <div class="grid">
+      <!-- Card 1: Primary Logo - Dark BG -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Primary Logo (Dark Background)</div>
+          <span class="badge">logo-primary-dark.svg</span>
+        </div>
+        <div class="card-body">
+          <img src="logo-primary-dark.svg" alt="HikeMyTraffic Primary Logo Dark" class="logo-img" style="width: 280px;">
+        </div>
+      </div>
+
+      <!-- Card 2: Primary Logo - Light BG -->
+      <div class="card light-theme">
+        <div class="card-header">
+          <div class="card-title">Primary Logo (Light Background)</div>
+          <span class="badge">logo-primary-light.svg</span>
+        </div>
+        <div class="card-body">
+          <img src="logo-primary-light.svg" alt="HikeMyTraffic Primary Logo Light" class="logo-img" style="width: 280px;">
+        </div>
+      </div>
+
+      <!-- Card 3: Standalone Icon -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Icon Mark</div>
+          <span class="badge">logo-icon.svg</span>
+        </div>
+        <div class="card-body">
+          <img src="logo-icon.svg" alt="HikeMyTraffic Icon Mark" class="logo-img icon-only">
+        </div>
+      </div>
+
+      <!-- Card 4: Favicon Grid -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Favicon Scaling</div>
+          <span class="badge">logo-favicon.svg</span>
+        </div>
+        <div class="card-body">
+          <div class="favicon-list">
+            <div class="favicon-item">
+              <img src="logo-favicon.svg" alt="Favicon 64x64" style="width: 64px; height: 64px;">
+              <span class="favicon-label">64x64px</span>
+            </div>
+            <div class="favicon-item">
+              <img src="logo-favicon.svg" alt="Favicon 32x32" style="width: 32px; height: 32px;">
+              <span class="favicon-label">32x32px</span>
+            </div>
+            <div class="favicon-item">
+              <img src="logo-favicon.svg" alt="Favicon 16x16" style="width: 16px; height: 16px;">
+              <span class="favicon-label">16x16px</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mockups section -->
+    <div class="mockup-section">
+      <h2 class="mockup-title">WordPress Header Integration Preview</h2>
+      
+      <!-- Mockup Dark Header -->
+      <div class="header-mockup">
+        <div class="mock-logo">
+          <img src="logo-primary-dark.svg" alt="Logo" style="height: 38px;">
+        </div>
+        <ul class="mock-nav">
+          <li class="active">Home</li>
+          <li>About</li>
+          <li>Services</li>
+          <li>SEO Services</li>
+          <li>Contact</li>
+        </ul>
+        <button class="mock-btn">Get Free Audit</button>
+      </div>
+
+      <!-- Mockup Light Header -->
+      <div class="header-mockup light">
+        <div class="mock-logo">
+          <img src="logo-primary-light.svg" alt="Logo" style="height: 38px;">
+        </div>
+        <ul class="mock-nav">
+          <li class="active">Home</li>
+          <li>About</li>
+          <li>Services</li>
+          <li>SEO Services</li>
+          <li>Contact</li>
+        </ul>
+        <button class="mock-btn">Get Free Audit</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

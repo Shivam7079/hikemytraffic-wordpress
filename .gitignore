@@ -1,0 +1,41 @@
+# WordPress core configuration
+wp-config.php
+
+# WordPress uploads (media/images/etc.)
+wp-content/uploads/*
+!wp-content/uploads/index.php
+
+# WordPress core cache and backups
+wp-content/cache/
+wp-content/backups/
+wp-content/upgrade/
+wp-content/blogs.dir/
+
+# Log files
+*.log
+wp-content/*.log
+
+# Environment and sensitive config files
+.env
+.env.*
+
+# IDEs/Editor configurations
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# OS-generated files
+.DS_Store
+Thumbs.db
+
+# WordPress backup plugins
+wp-content/ai1wm-backups/
+wp-content/updraft/
+
+# Large temporary assets / archives
+*.zip
+*.tar
+*.gz
